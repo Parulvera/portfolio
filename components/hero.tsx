@@ -1,84 +1,204 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowDown, Github, Linkedin, Mail, Download, Sparkles, Code, Coffee, Zap, Terminal, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
+
+const roles = ["Full Stack Developer", "React Enthusiast", "Problem Solver", "Code Crafter"]
+
+const stickyNotes = [
+  {
+    text: "// TODO: Change the world",
+    subtext: "one line at a time",
+    font: "font-mono",
+    rotation: "-rotate-6",
+    bg: "bg-amber-100 dark:bg-amber-900/40",
+    icon: Terminal,
+    position: "top-16 right-8",
+  },
+  {
+    text: '"First, solve the problem."',
+    subtext: "Then, write the code.",
+    font: "font-serif italic",
+    rotation: "rotate-3",
+    bg: "bg-pink-100 dark:bg-pink-900/40",
+    icon: Sparkles,
+    position: "top-48 right-24",
+  },
+  {
+    text: "console.log(",
+    subtext: "'Hello World!' );",
+    font: "font-mono text-sm",
+    rotation: "-rotate-2",
+    bg: "bg-emerald-100 dark:bg-emerald-900/40",
+    icon: Code,
+    position: "top-80 right-4",
+  },
+  {
+    text: "Bug free since",
+    subtext: "last coffee break",
+    font: "font-sans",
+    rotation: "rotate-6",
+    bg: "bg-orange-100 dark:bg-orange-900/40",
+    icon: Coffee,
+    position: "bottom-32 right-32",
+  },
+]
 
 export function Hero() {
   const [mounted, setMounted] = useState(false)
+  const [currentRole, setCurrentRole] = useState(0)
+  const [displayText, setDisplayText] = useState("")
+  const [isDeleting, setIsDeleting] = useState(false)
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
+  useEffect(() => {
+    if (!mounted) return
+    const role = roles[currentRole]
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayText.length < role.length) {
+          setDisplayText(role.slice(0, displayText.length + 1))
+        } else {
+          setTimeout(() => setIsDeleting(true), 2000)
+        }
+      } else {
+        if (displayText.length > 0) {
+          setDisplayText(displayText.slice(0, -1))
+        } else {
+          setIsDeleting(false)
+          setCurrentRole((prev) => (prev + 1) % roles.length)
+        }
+      }
+    }, isDeleting ? 50 : 100)
+    return () => clearTimeout(timeout)
+  }, [displayText, isDeleting, currentRole, mounted])
+
   if (!mounted) return null
 
   return (
-    <section className="min-h-screen flex flex-col justify-center relative px-6 pt-20">
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <p className="text-primary font-medium tracking-wide opacity-0 animate-fade-in-up stagger-1">
-              Hello, I&apos;m
-            </p>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight opacity-0 animate-fade-in-up stagger-2">
-              Parul Verma
-            </h1>
-            <div className="flex items-center gap-3 opacity-0 animate-fade-in-up stagger-3">
-              <div className="h-px w-12 bg-primary" />
-              <p className="text-xl md:text-2xl text-muted-foreground">
-                Full Stack Developer
+    <section className="min-h-screen flex flex-col justify-center relative px-6 pt-20 overflow-hidden">
+      {/* Animated background blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-blob" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-blob" style={{ animationDelay: "2s" }} />
+        <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse" />
+      </div>
+
+      <div className="max-w-7xl mx-auto w-full relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Content */}
+          <div className="space-y-8">
+            {/* Available badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium opacity-0 animate-fade-in-up">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+              </span>
+              Available for opportunities
+            </div>
+
+            <div className="space-y-4">
+              <p className="text-primary font-medium tracking-wide opacity-0 animate-fade-in-up stagger-1">
+                Hello, I&apos;m
               </p>
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight opacity-0 animate-fade-in-up stagger-2">
+                <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent bg-[length:200%_auto] hover:animate-shimmer">
+                  Parul Verma
+                </span>
+              </h1>
+              <div className="h-10 flex items-center gap-3 opacity-0 animate-fade-in-up stagger-3">
+                <div className="h-px w-12 bg-primary" />
+                <p className="text-xl md:text-2xl text-muted-foreground">
+                  {displayText}
+                  <span className="animate-pulse text-primary">|</span>
+                </p>
+              </div>
+            </div>
+
+            <p className="text-lg text-muted-foreground max-w-xl leading-relaxed opacity-0 animate-fade-in-up stagger-4">
+              Crafting digital experiences with code. I build accessible,
+              performant web applications with a focus on clean design and
+              thoughtful interactions.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 opacity-0 animate-fade-in-up stagger-5">
+              <Button
+                asChild
+                size="lg"
+                className="rounded-full px-8 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary/25 group"
+              >
+                <a href="/Parul_Verma_CV.pdf" download>
+                  <Download className="h-4 w-4 mr-2 group-hover:animate-bounce" />
+                  Download CV
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="rounded-full px-8 transition-all duration-300 hover:scale-105 group"
+              >
+                <a href="#contact">
+                  <Mail className="h-4 w-4 mr-2 group-hover:rotate-12 transition-transform" />
+                  Get In Touch
+                </a>
+              </Button>
+            </div>
+
+            <div className="flex items-center gap-4 pt-4 opacity-0 animate-fade-in-up stagger-6">
+              {[
+                { href: "https://github.com/Parulvera", icon: Github, label: "GitHub" },
+                { href: "https://www.linkedin.com/in/parul13/", icon: Linkedin, label: "LinkedIn" },
+                { href: "mailto:vermaparul0001@gmail.com", icon: Mail, label: "Email" },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="p-3 rounded-xl bg-card border border-border hover:border-primary hover:bg-primary/5 transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg group"
+                >
+                  <social.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                </a>
+              ))}
             </div>
           </div>
 
-          <p className="text-lg text-muted-foreground max-w-xl leading-relaxed opacity-0 animate-fade-in-up stagger-4">
-            Crafting digital experiences with code. I build accessible,
-            performant web applications with a focus on clean design and
-            thoughtful interactions.
-          </p>
+          {/* Right Side - Sticky Notes */}
+          <div className="hidden lg:block relative h-[500px]">
+            {stickyNotes.map((note, index) => (
+              <div
+                key={index}
+                className={`absolute ${note.position} p-5 rounded-lg shadow-lg ${note.bg} ${note.rotation} transition-all duration-500 hover:scale-110 hover:rotate-0 hover:z-20 cursor-default group`}
+                style={{ animationDelay: `${index * 0.15}s` }}
+              >
+                {/* Tape effect */}
+                <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-4 bg-primary/20 rounded-sm" />
+                <note.icon className="w-5 h-5 mb-2 text-foreground/60 group-hover:text-primary transition-colors" />
+                <p className={`${note.font} text-foreground/80 font-medium`}>{note.text}</p>
+                <p className={`${note.font} text-foreground/60 text-sm`}>{note.subtext}</p>
+              </div>
+            ))}
 
-          <div className="flex flex-wrap items-center gap-4 opacity-0 animate-fade-in-up stagger-5">
-            <Button
-              asChild
-              size="lg"
-              className="rounded-full px-8 transition-all duration-300 hover:scale-105 hover:shadow-lg"
-            >
-              <a href="#projects">View My Work</a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="rounded-full px-8 transition-all duration-300 hover:scale-105"
-            >
-              <a href="#contact">Get In Touch</a>
-            </Button>
-          </div>
-
-          <div className="flex items-center gap-4 pt-4 opacity-0 animate-fade-in-up stagger-6">
-            <a
-              href="https://github.com/Parulvera"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full bg-secondary hover:bg-secondary/80 transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-            >
-              <Github className="h-5 w-5" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/parul13/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-full bg-secondary hover:bg-secondary/80 transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-            >
-              <Linkedin className="h-5 w-5" />
-            </a>
-            <a
-              href="mailto:vermaparul0001@gmail.com"
-              className="p-3 rounded-full bg-secondary hover:bg-secondary/80 transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-            >
-              <Mail className="h-5 w-5" />
-            </a>
+            {/* Floating code symbols */}
+            <div className="absolute top-8 right-56 text-6xl font-mono text-primary/20 animate-float select-none">
+              {"</>"}
+            </div>
+            <div className="absolute bottom-24 right-12 text-4xl font-mono text-accent/20 animate-float select-none" style={{ animationDelay: "1s" }}>
+              {"{ }"}
+            </div>
+            <div className="absolute top-1/2 right-72 text-3xl font-mono text-primary/15 animate-float select-none" style={{ animationDelay: "2s" }}>
+              {"=>"}
+            </div>
+            
+            {/* Small floating hearts/stars */}
+            <Heart className="absolute top-32 right-64 w-4 h-4 text-pink-400/40 animate-float" style={{ animationDelay: "1.5s" }} />
+            <Zap className="absolute bottom-48 right-56 w-5 h-5 text-amber-400/40 animate-float" style={{ animationDelay: "2.5s" }} />
           </div>
         </div>
       </div>
@@ -89,14 +209,10 @@ export function Hero() {
           href="#about"
           className="flex flex-col items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300"
         >
-          <span className="text-sm">Scroll</span>
+          <span className="text-sm">Scroll to explore</span>
           <ArrowDown className="h-4 w-4 animate-bounce" />
         </a>
       </div>
-
-      {/* Background Decoration */}
-      <div className="absolute top-1/4 right-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl animate-float pointer-events-none" />
-      <div className="absolute bottom-1/4 left-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-float pointer-events-none" style={{ animationDelay: "3s" }} />
     </section>
   )
 }

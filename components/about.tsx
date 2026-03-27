@@ -2,6 +2,28 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import { Card, CardContent } from "@/components/ui/card"
+import { Code, Coffee, Heart, Lightbulb, MapPin, GraduationCap, Zap, Trophy } from "lucide-react"
+
+const stats = [
+  { value: "100+", label: "DSA Problems", icon: Trophy },
+  { value: "3+", label: "Projects Built", icon: Code },
+  { value: "2025", label: "Graduating", icon: GraduationCap },
+]
+
+const floatingCards = [
+  { text: "Coffee Lover", icon: Coffee, position: "-top-4 -right-4", delay: "0s", color: "text-amber-500" },
+  { text: "Loves Coding", icon: Heart, position: "-bottom-4 -left-4", delay: "1s", color: "text-red-500" },
+  { text: "Dev Mode: ON", icon: Code, position: "top-1/2 -right-8", delay: "2s", color: "text-emerald-500" },
+]
+
+const interests = [
+  "Web Development",
+  "UI/UX Design",
+  "Open Source",
+  "Problem Solving",
+  "Learning New Tech",
+]
 
 export function About() {
   const [isVisible, setIsVisible] = useState(false)
@@ -25,19 +47,41 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" ref={sectionRef} className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="about" ref={sectionRef} className="py-24 px-6 bg-secondary/30 relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div
+          className={`text-center mb-16 transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+          }`}
+        >
+          <p className="text-primary font-medium tracking-wide mb-2 flex items-center justify-center gap-2">
+            <Zap className="w-4 h-4" />
+            Get To Know Me
+          </p>
+          <h2 className="text-3xl md:text-5xl font-bold font-serif">About Me</h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
+        </div>
+
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Image */}
+          {/* Image with floating cards */}
           <div
             className={`relative transition-all duration-700 ${
-              isVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-10"
+              isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
             }`}
           >
             <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto">
+              {/* Animated rings */}
+              <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow" style={{ padding: "20px" }} />
+              <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/20" style={{ padding: "40px", animation: "spin-slow 25s linear infinite reverse" }} />
+              
+              {/* Glow effect */}
               <div className="absolute inset-0 bg-primary/20 rounded-full blur-2xl animate-pulse" />
+              
+              {/* Main image */}
               <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-background shadow-2xl">
                 <Image
                   src="/profile.jpg"
@@ -47,28 +91,37 @@ export function About() {
                   priority
                 />
               </div>
-              {/* Decorative Elements */}
-              <div className="absolute -top-4 -right-4 w-8 h-8 bg-primary rounded-full animate-float" />
-              <div
-                className="absolute -bottom-2 -left-2 w-6 h-6 bg-accent rounded-full animate-float"
-                style={{ animationDelay: "2s" }}
-              />
+
+              {/* Floating cards around photo */}
+              {floatingCards.map((card, index) => (
+                <Card
+                  key={card.text}
+                  className={`absolute ${card.position} p-3 shadow-lg animate-float bg-card/90 backdrop-blur-sm border-border/50 hover:scale-110 transition-transform cursor-default`}
+                  style={{ animationDelay: card.delay }}
+                >
+                  <div className="flex items-center gap-2">
+                    <card.icon className={`w-4 h-4 ${card.color}`} />
+                    <span className="text-sm font-medium whitespace-nowrap">{card.text}</span>
+                  </div>
+                </Card>
+              ))}
+
+              {/* Small decorative elements */}
+              <div className="absolute -top-6 left-1/4 w-3 h-3 bg-primary rounded-full animate-float" style={{ animationDelay: "0.5s" }} />
+              <div className="absolute -bottom-2 right-1/4 w-2 h-2 bg-accent rounded-full animate-float" style={{ animationDelay: "1.5s" }} />
             </div>
           </div>
 
           {/* Content */}
           <div
             className={`space-y-6 transition-all duration-700 delay-200 ${
-              isVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 translate-x-10"
+              isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             }`}
           >
             <div className="space-y-2">
-              <p className="text-primary font-medium tracking-wide">About Me</p>
-              <h2 className="text-3xl md:text-4xl font-bold">
-                Passionate about building impactful solutions
-              </h2>
+              <h3 className="text-2xl font-bold">
+                Hey there! I&apos;m <span className="text-primary">Parul</span>
+              </h3>
             </div>
 
             <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -84,25 +137,67 @@ export function About() {
                 I believe in writing clean, maintainable code that delivers
                 exceptional user experiences.
               </p>
-              <p>
-                When I&apos;m not coding, you&apos;ll find me participating in
-                hackathons, solving DSA problems, or exploring new technologies.
-                I&apos;m always eager to learn and take on new challenges.
-              </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              <div className="p-4 bg-secondary/50 rounded-xl">
-                <p className="text-2xl font-bold text-primary">100+</p>
-                <p className="text-sm text-muted-foreground">
-                  DSA Problems Solved
-                </p>
-              </div>
-              <div className="p-4 bg-secondary/50 rounded-xl">
-                <p className="text-2xl font-bold text-primary">3+</p>
-                <p className="text-sm text-muted-foreground">
-                  Projects Completed
-                </p>
+            {/* Info cards */}
+            <div className="grid grid-cols-2 gap-4">
+              <Card className="bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-lg transition-all duration-300 group">
+                <CardContent className="p-4 flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Location</p>
+                    <p className="font-medium">Punjab, India</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-card/50 backdrop-blur-sm border-border/50 hover:border-accent/50 hover:shadow-lg transition-all duration-300 group">
+                <CardContent className="p-4 flex items-center gap-3">
+                  <div className="p-2 rounded-lg bg-accent/10 group-hover:bg-accent/20 transition-colors">
+                    <Lightbulb className="w-5 h-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-muted-foreground">Focus</p>
+                    <p className="font-medium">Full Stack Dev</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-4 pt-4">
+              {stats.map((stat, index) => (
+                <Card
+                  key={stat.label}
+                  className={`text-center p-4 bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:scale-105 hover:shadow-lg transition-all duration-300 ${
+                    isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+                  }`}
+                  style={{ transitionDelay: `${400 + index * 100}ms` }}
+                >
+                  <stat.icon className="w-5 h-5 mx-auto mb-2 text-primary" />
+                  <p className="text-2xl font-bold text-primary">{stat.value}</p>
+                  <p className="text-xs text-muted-foreground">{stat.label}</p>
+                </Card>
+              ))}
+            </div>
+
+            {/* Interests */}
+            <div className="pt-4">
+              <p className="text-sm font-medium mb-3">Things I&apos;m passionate about:</p>
+              <div className="flex flex-wrap gap-2">
+                {interests.map((interest, index) => (
+                  <span
+                    key={interest}
+                    className={`px-3 py-1.5 text-sm rounded-full bg-primary/10 text-primary hover:bg-primary/20 hover:scale-105 transition-all duration-300 cursor-default ${
+                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+                    }`}
+                    style={{ transitionDelay: `${700 + index * 50}ms` }}
+                  >
+                    {interest}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
