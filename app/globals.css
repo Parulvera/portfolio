@@ -279,11 +279,50 @@
   background: linear-gradient(135deg, #065f46 0%, #047857 100%);
 }
 
-.card-3d {
-  transform-style: preserve-3d;
-  perspective: 1000px;
+@keyframes scroll-in-from-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.card-3d:hover {
-  transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+@keyframes scroll-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scroll-in-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.scroll-in-up {
+  opacity: 0;
+  animation: scroll-in-from-bottom 0.8s ease-out forwards;
+}
+
+.scroll-in-left {
+  opacity: 0;
+  animation: scroll-in-from-left 0.8s ease-out forwards;
+}
+
+.scroll-in-right {
+  opacity: 0;
+  animation: scroll-in-from-right 0.8s ease-out forwards;
 }

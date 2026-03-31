@@ -75,9 +75,7 @@ export function Projects() {
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div
-          className={`text-center mb-16 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+          className={`text-center mb-12 md:mb-16 transition-all duration-700 scroll-in-up`}
         >
           <p className="text-primary font-medium tracking-wide mb-2 flex items-center justify-center gap-2">
             <Layers className="w-4 h-4" />
@@ -85,20 +83,18 @@ export function Projects() {
           </p>
           <h2 className="text-3xl md:text-5xl font-bold font-serif">Featured Projects</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-sm md:text-base">
             A collection of projects that showcase my passion for building impactful web applications
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {projects.map((project, index) => (
             <Card
               key={project.title}
-              className={`group relative overflow-hidden border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
+              className={`group relative overflow-hidden border-border/50 bg-card/80 backdrop-blur-sm transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 scroll-in-up`}
               style={{
-                transitionDelay: `${index * 150}ms`,
+                animationDelay: `${index * 150}ms`,
                 transform: hoveredIndex === index ? "translateY(-12px) scale(1.02)" : "translateY(0) scale(1)",
               }}
               onMouseEnter={() => setHoveredIndex(index)}
@@ -201,16 +197,14 @@ export function Projects() {
 
         {/* View more */}
         <div
-          className={`text-center mt-12 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-          style={{ transitionDelay: "600ms" }}
+          className={`text-center mt-12 md:mt-16 transition-all duration-700 scroll-in-up`}
+          style={{ animationDelay: "600ms" }}
         >
           <Button
             asChild
             variant="outline"
             size="lg"
-            className="rounded-full px-8 gap-2 hover:scale-105 transition-all duration-300 group"
+            className="rounded-full px-6 md:px-8 gap-2 hover:scale-105 transition-all duration-300 group text-sm md:text-base"
           >
             <a href="https://github.com/Parulvera" target="_blank" rel="noopener noreferrer">
               <Github className="h-4 w-4 group-hover:rotate-12 transition-transform" />
