@@ -6,9 +6,9 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Code, Coffee, Heart, Lightbulb, MapPin, GraduationCap, Zap, Trophy } from "lucide-react"
 
 const stats = [
-  { value: "100+", label: "DSA Problems", icon: Trophy },
-  { value: "3+", label: "Projects Built", icon: Code },
-  { value: "2025", label: "Graduating", icon: GraduationCap },
+  { value: "500+", label: "DSA Problems", icon: Trophy },
+  { value: "5+", label: "Projects Built", icon: Code },
+  { value: "2027", label: "Graduating", icon: GraduationCap },
 ]
 
 const floatingCards = [
@@ -171,13 +171,13 @@ export function About() {
               {stats.map((stat, index) => (
                 <Card
                   key={stat.label}
-                  className={`text-center p-4 bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:scale-105 hover:shadow-lg transition-all duration-300 ${
-                    isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-                  }`}
-                  style={{ transitionDelay: `${400 + index * 100}ms` }}
+                  className={`text-center p-4 bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:scale-110 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300 scroll-in-up group`}
+                  style={{ animationDelay: `${400 + index * 150}ms` }}
                 >
-                  <stat.icon className="w-5 h-5 mx-auto mb-2 text-primary" />
-                  <p className="text-2xl font-bold text-primary">{stat.value}</p>
+                  <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors mx-auto w-fit mb-2">
+                    <stat.icon className="w-5 h-5 text-primary group-hover:scale-125 transition-transform" />
+                  </div>
+                  <p className="text-2xl font-bold text-primary group-hover:text-accent transition-colors">{stat.value}</p>
                   <p className="text-xs text-muted-foreground">{stat.label}</p>
                 </Card>
               ))}
@@ -190,12 +190,10 @@ export function About() {
                 {interests.map((interest, index) => (
                   <span
                     key={interest}
-                    className={`px-3 py-1.5 text-sm rounded-full bg-primary/10 text-primary hover:bg-primary/20 hover:scale-105 transition-all duration-300 cursor-default ${
-                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-                    }`}
-                    style={{ transitionDelay: `${700 + index * 50}ms` }}
+                    className={`px-3 py-1.5 text-sm rounded-full bg-primary/10 text-primary hover:bg-primary/20 hover:scale-110 hover:shadow-lg transition-all duration-300 cursor-default scroll-in-up group`}
+                    style={{ animationDelay: `${700 + index * 75}ms` }}
                   >
-                    {interest}
+                    <span className="group-hover:text-accent transition-colors">{interest}</span>
                   </span>
                 ))}
               </div>

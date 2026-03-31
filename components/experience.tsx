@@ -90,9 +90,7 @@ export function Experience() {
     >
       <div className="max-w-6xl mx-auto">
         <div
-          className={`text-center mb-16 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+          className={`text-center mb-16 transition-all duration-700 scroll-in-up`}
         >
           <p className="text-primary font-medium tracking-wide mb-2">
             My Journey
@@ -100,16 +98,13 @@ export function Experience() {
           <h2 className="text-3xl md:text-4xl font-bold">
             Education & Training
           </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Education */}
           <div
-            className={`space-y-6 transition-all duration-700 ${
-              isVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-10"
-            }`}
+            className={`space-y-6 transition-all duration-700 scroll-in-left`}
           >
             <div className="flex items-center gap-3 mb-8">
               <div className="p-3 bg-primary/10 rounded-xl">
@@ -126,12 +121,8 @@ export function Experience() {
                 {education.map((edu, index) => (
                   <div
                     key={edu.institution}
-                    className={`relative pl-10 transition-all duration-500 ${
-                      isVisible
-                        ? "opacity-100 translate-y-0"
-                        : "opacity-0 translate-y-5"
-                    }`}
-                    style={{ transitionDelay: `${index * 150}ms` }}
+                    className={`relative pl-10 transition-all duration-500 scroll-in-up`}
+                    style={{ animationDelay: `${index * 150}ms` }}
                   >
                     {/* Timeline Dot */}
                     <div className="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-card border-2 border-primary flex items-center justify-center">
@@ -164,11 +155,7 @@ export function Experience() {
 
           {/* Training & Certificates */}
           <div
-            className={`space-y-8 transition-all duration-700 delay-200 ${
-              isVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 translate-x-10"
-            }`}
+            className={`space-y-8 transition-all duration-700 scroll-in-right`}
           >
             {/* Training */}
             <div>
@@ -182,12 +169,8 @@ export function Experience() {
               {trainings.map((training, index) => (
                 <div
                   key={training.title}
-                  className={`p-5 bg-card rounded-xl border border-border/50 hover:shadow-lg hover:border-accent/20 transition-all duration-300 ${
-                    isVisible
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-5"
-                  }`}
-                  style={{ transitionDelay: `${index * 150 + 300}ms` }}
+                  className={`p-5 bg-card rounded-xl border border-border/50 hover:shadow-lg hover:border-accent/20 transition-all duration-300 scroll-in-up group`}
+                  style={{ animationDelay: `${index * 150 + 300}ms` }}
                 >
                   <p className="text-sm text-accent font-medium mb-1">
                     {training.period}
@@ -224,12 +207,8 @@ export function Experience() {
                 {certificates.map((cert, index) => (
                   <div
                     key={cert.title}
-                    className={`p-4 bg-card rounded-xl border border-border/50 hover:shadow-md hover:border-primary/20 transition-all duration-300 ${
-                      isVisible
-                        ? "opacity-100 translate-y-0"
-                        : "opacity-0 translate-y-5"
-                    }`}
-                    style={{ transitionDelay: `${index * 100 + 500}ms` }}
+                    className={`p-4 bg-card rounded-xl border border-border/50 hover:shadow-md hover:border-primary/20 transition-all duration-300 scroll-in-up group hover:scale-105`}
+                    style={{ animationDelay: `${index * 100 + 500}ms` }}
                   >
                     <div className="flex items-start justify-between">
                       <div>
