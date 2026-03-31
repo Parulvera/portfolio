@@ -8,7 +8,7 @@ const education = [
     institution: "Lovely Professional University",
     degree: "Bachelor of Technology",
     field: "Computer Science and Engineering",
-    period: "Aug 2023 - Present",
+    period: "Jun 2026",
     grade: "CGPA: 6.2",
     location: "Phagwara, Punjab",
   },
