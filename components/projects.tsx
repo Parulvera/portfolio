@@ -68,20 +68,20 @@ export function Projects() {
   }, [])
 
   return (
-    <section id="projects" ref={sectionRef} className="py-24 px-6 relative overflow-hidden">
+    <section id="projects" ref={sectionRef} className="py-16 md:py-20 px-4 md:px-6 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div
-          className={`text-center mb-12 md:mb-16 transition-all duration-700 scroll-in-up`}
+          className={`text-center mb-10 md:mb-12 transition-all duration-700 scroll-in-up`}
         >
           <p className="text-primary font-medium tracking-wide mb-2 flex items-center justify-center gap-2">
             <Layers className="w-4 h-4" />
             My Work
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold font-serif">Featured Projects</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-serif">Featured Projects</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-sm md:text-base">
             A collection of projects that showcase my passion for building impactful web applications
@@ -197,7 +197,7 @@ export function Projects() {
 
         {/* View more */}
         <div
-          className={`text-center mt-12 md:mt-16 transition-all duration-700 scroll-in-up`}
+          className={`text-center mt-8 md:mt-10 transition-all duration-700 scroll-in-up`}
           style={{ animationDelay: "600ms" }}
         >
           <Button

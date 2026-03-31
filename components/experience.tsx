@@ -86,11 +86,11 @@ export function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="py-24 px-6 bg-secondary/30"
+      className="py-16 md:py-20 px-4 md:px-6"
     >
       <div className="max-w-6xl mx-auto">
         <div
-          className={`text-center mb-16 transition-all duration-700 scroll-in-up`}
+          className={`text-center mb-10 md:mb-12 transition-all duration-700 scroll-in-up`}
         >
           <p className="text-primary font-medium tracking-wide mb-2">
             My Journey
@@ -101,7 +101,7 @@ export function Experience() {
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-10">
           {/* Education */}
           <div
             className={`space-y-6 transition-all duration-700 scroll-in-left`}

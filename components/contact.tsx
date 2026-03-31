@@ -26,12 +26,10 @@ export function Contact() {
   }, [])
 
   return (
-    <section id="contact" ref={sectionRef} className="py-24 px-6">
+    <section id="contact" ref={sectionRef} className="py-16 md:py-20 px-4 md:px-6">
       <div className="max-w-6xl mx-auto">
         <div
-          className={`text-center mb-16 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+          className={`text-center mb-10 md:mb-12 transition-all duration-700 scroll-in-up`}
         >
           <p className="text-primary font-medium tracking-wide mb-2">
             Get In Touch
@@ -45,14 +43,10 @@ export function Contact() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start">
+        <div className="grid md:grid-cols-2 gap-10 items-start">
           {/* Contact Info */}
           <div
-            className={`space-y-8 transition-all duration-700 ${
-              isVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-10"
-            }`}
+            className={`space-y-6 transition-all duration-700 scroll-in-left`}
           >
             <div className="space-y-6">
               <a
@@ -120,11 +114,7 @@ export function Contact() {
 
           {/* Contact Form */}
           <div
-            className={`transition-all duration-700 delay-200 ${
-              isVisible
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 translate-x-10"
-            }`}
+            className={`transition-all duration-700 scroll-in-right`}
           >
             <form
               action={`mailto:vermaparul0001@gmail.com`}

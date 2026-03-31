@@ -47,26 +47,24 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" ref={sectionRef} className="py-24 px-6 bg-secondary/30 relative overflow-hidden">
+    <section id="about" ref={sectionRef} className="py-16 md:py-20 px-4 md:px-6 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div
-          className={`text-center mb-16 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+          className={`text-center mb-12 transition-all duration-700 scroll-in-up`}
         >
           <p className="text-primary font-medium tracking-wide mb-2 flex items-center justify-center gap-2">
             <Zap className="w-4 h-4" />
             Get To Know Me
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold font-serif">About Me</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-serif">About Me</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* Image with floating cards */}
           <div
             className={`relative transition-all duration-700 ${

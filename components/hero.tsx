@@ -24,7 +24,7 @@ const stickyNotes = [
     rotation: "rotate-2",
     bg: "bg-pink-100 dark:bg-pink-900/40",
     icon: Sparkles,
-    position: "top-32 right-12",
+    position: "top-20 right-12",
   },
   {
     text: "Every bug is a",
@@ -33,7 +33,7 @@ const stickyNotes = [
     rotation: "-rotate-4",
     bg: "bg-emerald-100 dark:bg-emerald-900/40",
     icon: Code,
-    position: "top-64 right-0",
+    position: "top-40 right-0",
   },
   {
     text: "Build for users,",
@@ -42,7 +42,7 @@ const stickyNotes = [
     rotation: "rotate-3",
     bg: "bg-orange-100 dark:bg-orange-900/40",
     icon: Coffee,
-    position: "top-96 right-20",
+    position: "top-60 right-20",
   },
   {
     text: "Ship > Perfect",
@@ -51,7 +51,7 @@ const stickyNotes = [
     rotation: "-rotate-2",
     bg: "bg-blue-100 dark:bg-blue-900/40",
     icon: Zap,
-    position: "top-20 right-48",
+    position: "top-80 right-48",
   },
 ]
 

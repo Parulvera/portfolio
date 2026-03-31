@@ -69,27 +69,25 @@ export function Skills() {
   }, [])
 
   return (
-    <section id="skills" ref={sectionRef} className="py-24 px-6 bg-secondary/30 relative overflow-hidden">
+    <section id="skills" ref={sectionRef} className="py-16 md:py-20 px-4 md:px-6 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute top-20 left-10 text-8xl font-mono text-primary/5 animate-float hidden lg:block select-none">{"{ }"}</div>
       <div className="absolute bottom-20 right-10 text-6xl font-mono text-accent/5 animate-float hidden lg:block select-none" style={{ animationDelay: "2s" }}>{"</>"}</div>
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div
-          className={`text-center mb-16 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+          className={`text-center mb-12 transition-all duration-700 scroll-in-up`}
         >
           <p className="text-primary font-medium tracking-wide mb-2 flex items-center justify-center gap-2">
             <Sparkles className="w-4 h-4" />
             What I Work With
           </p>
-          <h2 className="text-3xl md:text-5xl font-bold font-serif">Tech Stack</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-serif">Tech Stack</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
         </div>
 
         {/* Tech Skills with Logos */}
-        <div className="space-y-12">
+        <div className="space-y-8">
           {skillCategories.map((category, categoryIndex) => (
             <div
               key={category.title}
@@ -133,10 +131,8 @@ export function Skills() {
 
         {/* Soft Skills */}
         <div
-          className={`mt-16 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-          style={{ transitionDelay: "600ms" }}
+          className={`mt-8 transition-all duration-700 scroll-in-up`}
+          style={{ animationDelay: "600ms" }}
         >
           <h3 className="text-xl font-semibold mb-6 text-center flex items-center justify-center gap-2">
             <span className="w-2 h-2 rounded-full bg-accent" />
