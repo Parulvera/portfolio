@@ -8,40 +8,49 @@ const roles = ["Full Stack Developer", "React Enthusiast", "Problem Solver", "Co
 
 const stickyNotes = [
   {
-    text: "// TODO: Change the world",
-    subtext: "one line at a time",
-    font: "font-mono",
-    rotation: "-rotate-6",
+    text: "// Code is poetry",
+    subtext: "written in logic",
+    font: "font-mono text-xs",
+    rotation: "-rotate-3",
     bg: "bg-amber-100 dark:bg-amber-900/40",
     icon: Terminal,
-    position: "top-16 right-8",
+    position: "top-0 right-0",
   },
   {
-    text: '"First, solve the problem."',
-    subtext: "Then, write the code.",
-    font: "font-serif italic",
-    rotation: "rotate-3",
+    text: '"Great code is',
+    subtext: 'invisible design"',
+    font: "font-serif italic text-xs",
+    rotation: "rotate-2",
     bg: "bg-pink-100 dark:bg-pink-900/40",
     icon: Sparkles,
-    position: "top-48 right-24",
+    position: "top-32 right-12",
   },
   {
-    text: "console.log(",
-    subtext: "'Hello World!' );",
-    font: "font-mono text-sm",
-    rotation: "-rotate-2",
+    text: "Every bug is a",
+    subtext: "learning opportunity",
+    font: "font-sans text-xs",
+    rotation: "-rotate-4",
     bg: "bg-emerald-100 dark:bg-emerald-900/40",
     icon: Code,
-    position: "top-80 right-4",
+    position: "top-64 right-0",
   },
   {
-    text: "Bug free since",
-    subtext: "last coffee break",
-    font: "font-sans",
-    rotation: "rotate-6",
+    text: "Build for users,",
+    subtext: "not just machines",
+    font: "font-sans text-xs",
+    rotation: "rotate-3",
     bg: "bg-orange-100 dark:bg-orange-900/40",
     icon: Coffee,
-    position: "bottom-32 right-32",
+    position: "top-96 right-20",
+  },
+  {
+    text: "Ship > Perfect",
+    subtext: "Move fast & iterate",
+    font: "font-mono text-xs font-bold",
+    rotation: "-rotate-2",
+    bg: "bg-blue-100 dark:bg-blue-900/40",
+    icon: Zap,
+    position: "top-20 right-48",
   },
 ]
 
@@ -170,18 +179,18 @@ export function Hero() {
           </div>
 
           {/* Right Side - Sticky Notes */}
-          <div className="hidden lg:block relative h-[500px]">
+          <div className="hidden lg:block relative h-screen max-h-[600px] flex items-start justify-center pt-12">
             {stickyNotes.map((note, index) => (
               <div
                 key={index}
-                className={`absolute ${note.position} p-5 rounded-lg shadow-lg ${note.bg} ${note.rotation} transition-all duration-500 hover:scale-110 hover:rotate-0 hover:z-20 cursor-default group`}
+                className={`absolute ${note.position} p-4 w-40 rounded-lg shadow-lg ${note.bg} ${note.rotation} transition-all duration-500 hover:scale-110 hover:rotate-0 hover:z-20 cursor-default group border-l-4 border-foreground/20`}
                 style={{ animationDelay: `${index * 0.15}s` }}
               >
                 {/* Tape effect */}
-                <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-10 h-4 bg-primary/20 rounded-sm" />
-                <note.icon className="w-5 h-5 mb-2 text-foreground/60 group-hover:text-primary transition-colors" />
-                <p className={`${note.font} text-foreground/80 font-medium`}>{note.text}</p>
-                <p className={`${note.font} text-foreground/60 text-sm`}>{note.subtext}</p>
+                <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-12 h-3 bg-gradient-to-b from-white/40 to-white/10 rounded-sm shadow-sm" />
+                <note.icon className="w-4 h-4 mb-1 text-foreground/70 group-hover:text-primary transition-colors" />
+                <p className={`${note.font} text-foreground/90 font-semibold text-sm leading-tight`}>{note.text}</p>
+                <p className={`${note.font} text-foreground/60 text-xs leading-tight mt-0.5`}>{note.subtext}</p>
               </div>
             ))}
 

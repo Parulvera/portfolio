@@ -66,14 +66,14 @@ export function About() {
           <div className="w-24 h-1 bg-gradient-to-r from-primary to-accent mx-auto mt-4 rounded-full" />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Image with floating cards */}
           <div
             className={`relative transition-all duration-700 ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
             }`}
           >
-            <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto">
+            <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto -mt-8">
               {/* Animated rings */}
               <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow" style={{ padding: "20px" }} />
               <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/20" style={{ padding: "40px", animation: "spin-slow 25s linear infinite reverse" }} />
